@@ -9,6 +9,8 @@
 > **Status (2026-11-13)**: “Open in floater” was broken in 0.5.4 ~ 0.5.6. The plugin resolved the mounted session id with the wrong accessor (`mounted.get()` instead of `getSnapshot()`), so it picked an unrelated session; the host then found no actions for that id and **silently dropped the request** — no error, no hint, the click simply did nothing. Fixed in 0.5.7 and verified. The same round also removed a duplicate client-bundle registration introduced in 0.5.4.
 
 
+> ⚠️ **版本说明（2026-12-03）**：0.5.9 修掉了「产物只给文件名也能过门」的两类漏判——① 反引号包住的路径原先被 `maskCode()` 一起抹成空白，判定核根本看不见；② 不含 `\\` 或 `/` 的裸文件名被 `classifyToken()` 直接 ignore。现在**清单项 / 表格行 / 带交付动词的行**（已创建、已写入、落盘在、导出到…）一律要求完整绝对路径，而 `lib/x.js`、`locale/zh.json`、`README.md` 这类仓库源码提及与「命名建议写成 `case-120rpm.cas.h5`」这类示例句照旧放过。回归脚本见 `test/path-gate-regress.mjs`（19 条样本，`node test/path-gate-regress.mjs` 可直接跑）。
+
 > 让 DSH 交付的每一个产物，都能**点一下就到位**——不用再「复制路径 → 打开文件管理器 → 贴到地址栏 → 回车」。
 
 [English](README.en.md) · **简体中文** · [安装](#安装) · [交互](#交互) · [配置](#配置) · [边界](#它不做什么) · [排查](#排查)

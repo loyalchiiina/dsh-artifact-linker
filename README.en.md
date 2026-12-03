@@ -3,6 +3,8 @@
 **Every artifact your agent delivers is one click away — no more "copy the path → open Explorer → paste into the address bar → Enter".**
 **让 DSH 交付的每一个产物，都能点一下就到位 —— 不用再「复制路径 → 打开文件管理器 → 贴到地址栏 → 回车」。**
 
+> ⚠️ **Status (2026-12-03)**: 0.5.9 closes two blind spots in the reply-side path gate — (1) paths wrapped in inline code were blanked out by `maskCode()` before the checker ever saw them, and (2) bare file names containing no `\\` or `/` were classified as `ignore`. Delivery-context lines (bullet lists, table rows, lines carrying delivery verbs such as 已创建 / 已写入 / 落盘在 / 导出到) now demand a full absolute path, while repo source mentions (`lib/x.js`, `locale/zh.json`, `README.md`) and example sentences stay exempt. Regression suite: `test/path-gate-regress.mjs` (19 cases).
+
 **English** · [简体中文](README.md) · [Interaction](#interaction) · [Install](#install) · [Config](#config) · [Boundaries](#what-it-does-not-do) · [Troubleshooting](#troubleshooting)
 
 ---
